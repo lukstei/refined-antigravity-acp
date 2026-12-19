@@ -1,6 +1,6 @@
 {
   "name": "@simonepri/refined-antigravity-acp",
-  "version": "1.6.9",
+  "version": "1.7.1",
   "description": "🤦 A Google Antigravity ACP binary that actually works.",
   "keywords": [
     "acp",
@@ -69,20 +69,20 @@
     "test:e2e": "vitest run -c vitest.e2e.config.ts"
   },
   "devDependencies": {
-    "@agentclientprotocol/sdk": "^2.9.1",
+    "@agentclientprotocol/sdk": "^2.15.0",
     "@sysid/mmdlint": "^0.2.0",
-    "@types/node": "^26.0.0",
+    "@types/node": "^26.6.12",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
-    "fallow": "^3.47.0",
-    "oxfmt": "^0.80.0",
-    "oxlint": "^1.95.0",
+    "fallow": "^3.59.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "publint": "^0.3.24",
-    "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.0.0"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.30.1"
 }
