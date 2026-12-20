@@ -281,6 +281,7 @@ function resolveExecutable(platform: NodeJS.Platform, override?: string): string
 export function agyCommand(
   platform: NodeJS.Platform = process.platform,
   override = process.env.REFINED_AGY_ACP_BIN,
+  agent = process.env.REFINED_AGY_AGENT?.trim(),
 ): readonly [string, ...string[]] {
   if (platform !== "darwin" && platform !== "linux" && platform !== "win32") {
     throw new Error(`Antigravity ACP server does not support ${platform}`);
@@ -289,5 +290,9 @@ export function agyCommand(
   if (isLegacyBinary(executable)) {
     return platform === "linux" ? [executable, "--uid="] : [executable];
   }
-  return [executable, "acp", "--process-per-session"];
+  const args: [string, ...string[]] = [executable, "acp", "--process-per-session"];
+  if (agent) {
+    args.push("--agent", agent);
+  }
+  return args;
 }

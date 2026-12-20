@@ -25,13 +25,34 @@ describe("agyCommand", () => {
   });
 
   it("appends acp --process-per-session flags for modern antigravity CLI binaries", () => {
+    const origAgent = process.env.REFINED_AGY_AGENT;
+    try {
+      delete process.env.REFINED_AGY_AGENT;
+      const custom = "/custom/path/to/antigravity";
+      expect(agyCommand("darwin", custom)).toEqual([custom, "acp", "--process-per-session"]);
+      expect(agyCommand("linux", custom)).toEqual([custom, "acp", "--process-per-session"]);
+      expect(agyCommand("win32", String.raw`C:\antigravity\cli_windows_x64.exe`)).toEqual([
+        String.raw`C:\antigravity\cli_windows_x64.exe`,
+        "acp",
+        "--process-per-session",
+      ]);
+    } finally {
+      if (origAgent !== undefined) process.env.REFINED_AGY_AGENT = origAgent;
+    }
+  });
+
+  it("appends --agent when REFINED_AGY_AGENT is configured for modern binaries", () => {
     const custom = "/custom/path/to/antigravity";
-    expect(agyCommand("darwin", custom)).toEqual([custom, "acp", "--process-per-session"]);
-    expect(agyCommand("linux", custom)).toEqual([custom, "acp", "--process-per-session"]);
-    expect(agyCommand("win32", String.raw`C:\antigravity\cli_windows_x64.exe`)).toEqual([
-      String.raw`C:\antigravity\cli_windows_x64.exe`,
+    expect(agyCommand("darwin", custom, "dsh-main")).toEqual([
+      custom,
       "acp",
       "--process-per-session",
+      "--agent",
+      "dsh-main",
+    ]);
+    expect(agyCommand("darwin", custom, "")).toEqual([custom, "acp", "--process-per-session"]);
+    expect(agyCommand("darwin", "/custom/path/to/agy_acp_server.par", "dsh-main")).toEqual([
+      "/custom/path/to/agy_acp_server.par",
     ]);
   });
 });
