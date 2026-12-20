@@ -17,7 +17,6 @@ import { missingQuestionFallbackFix } from "./missing-question-fallback/index.js
 import { prematureTurnStopFix } from "./premature-turn-stop/index.js";
 import { repetitiveToolLoopFix } from "./repetitive-tool-loop/index.js";
 import { flattenedModelEffortsFix } from "./flattened-model-efforts/index.js";
-import { prunedBuiltinToolsFix } from "./pruned-builtin-tools/index.js";
 import { createTelemetryFix } from "../otel/index.js";
 
 export * from "./missing-localharness/index.js";
@@ -41,7 +40,6 @@ export * from "./missing-question-fallback/index.js";
 export * from "./premature-turn-stop/index.js";
 export * from "./repetitive-tool-loop/index.js";
 export * from "./gated-third-party-models/index.js";
-export * from "./pruned-builtin-tools/index.js";
 export * from "../otel/index.js";
 
 /**
@@ -70,6 +68,5 @@ export function createDefaultFixes(): AcpFix[] {
     missingUsageMetricsFix,
     missingQuestionFallbackFix,
     prematureTurnStopFix,
-    prunedBuiltinToolsFix,
   ];
 }
